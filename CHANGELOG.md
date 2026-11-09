@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.2.0] - 2026-03-08
+### Diubah
+- Memisahkan seluruh CSS dari `index.html` ke `style.css` atas permintaan pemilik proyek. Ini adalah pengecualian sadar terhadap R2.1.2, yang mewajibkan CSS inline selama file belum melebihi 800 baris.
+- Memisahkan CSS halaman cadangan ke `peta/style.css`.
+- Menormalkan indentasi HTML dan CSS menjadi dua spasi sesuai R2.6.3.
+- Menambahkan gaya fokus keyboard, target sentuh navigasi 44px, tata ulang top bar di layar sempit, dan gaya cetak.
+- Mengganti tanda pisah pada pengumuman status data dengan koma.
+
 ## [0.1.0] - 2026-03-08
 ### Ditambahkan
 - Membangun `index.html` (MVP fase 1) sesuai dengan PRD dan design system (`design.md`).

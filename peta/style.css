@@ -1,0 +1,53 @@
+:root {
+  --paper: #f3efe6;
+  --paper-deep: #e9e3d4;
+  --ink: #1c1a16;
+  --ink-soft: #5b564b;
+  --rule: #cfc7b5;
+  --accent: #9a3f22;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper-deep);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 24px;
+}
+
+.card {
+  background-color: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+}
+
+h1 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+code {
+  font-size: 0.875rem;
+}

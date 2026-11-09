@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.5.0] - 2026-03-08
+### Ditambahkan
+- Migrasi seluruh proyek ke **Vite + React** untuk pengembangan komponen yang lebih modular dan modern.
+- Menggunakan **Standard CSS** kustom yang dioptimalkan dalam `src/index.css` (berdasarkan `style.css` sebelumnya) untuk memastikan performa build yang instan dan desain yang 100% setia pada `design.md`.
+- Struktur folder `public/peta` untuk aset statis QGIS yang tetap dapat diakses via iframe di dalam komponen React.
+- Dukungan untuk Tailwind CSS (v4) telah dikonfigurasi melalui PostCSS, meskipun saat ini lebih mengutamakan Standard CSS untuk kejelasan desain Anthropic.
+
 ## [0.4.2] - 2026-03-08
 ### Diubah
 - Mengembalikan file bawaan ekspor QGIS (`peta/index.html` dan `peta/resources/qgis2web.js`) ke kondisi bersih tanpa modifikasi tombol atau emoji.

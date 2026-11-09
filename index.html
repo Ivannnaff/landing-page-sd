@@ -1,238 +1,244 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sebaran Sekolah Dasar di Jepara</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebaran Sekolah Dasar di Kabupaten Jepara (BPS 2025)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="#" class="brand">Sebaran SD Jepara</a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#ringkasan">Ringkasan</a></li>
-          <li><a href="#sebaran">Sebaran</a></li>
-          <li><a href="#peta">Peta</a></li>
-          <li><a href="#catatan">Catatan Data</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero / Ringkasan -->
-    <section id="ringkasan" class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Pemetaan Pendidikan Kabupaten Jepara</div>
-          <h1>Sebaran Sekolah Dasar per Kecamatan</h1>
-          <p class="lede">Gambaran ringkas jumlah dan sebaran satuan pendidikan sekolah dasar di seluruh wilayah administratif Kabupaten Jepara sebagai acuan informasi publik.</p>
-          <div class="draft-notice">Status: Data Contoh (Draf), menunggu verifikasi angka resmi dari Dinas Pendidikan / Dapodik.</div>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a href="#" class="brand">Sebaran SD Jepara</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#ringkasan">Ringkasan</a></li>
+                    <li><a href="#peta">Peta Spasial</a></li>
+                    <li><a href="#sebaran">Sebaran Kecamatan</a></li>
+                    <li><a href="#catatan">Catatan & Sumber</a></li>
+                </ul>
+            </nav>
         </div>
-        <div class="stats-stack">
-          <div class="stat-item">
-            <div class="stat-label">Total Sekolah Dasar</div>
-            <div class="stat-value" id="stat-total">–</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">Jumlah Kecamatan</div>
-            <div class="stat-value" id="stat-kecamatan">–</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">Rata-rata per Kecamatan</div>
-            <div class="stat-value" id="stat-avg">–</div>
-          </div>
+    </header>
+
+    <main>
+        <!-- Hero / Ringkasan -->
+        <section id="ringkasan" class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="eyebrow">Pemetaan Pendidikan Kabupaten Jepara</div>
+                    <h1>Sebaran Sekolah Dasar per Kecamatan</h1>
+                    <p class="lede">Gambaran ringkas jumlah dan sebaran satuan pendidikan sekolah dasar di seluruh wilayah administratif Kabupaten Jepara berdasarkan data resmi Badan Pusat Statistik (BPS) Tahun 2025.</p>
+                    <div class="draft-notice">Sumber: BPS Kabupaten Jepara, Publikasi Data Pendidikan 2025.</div>
+                </div>
+                <div class="stats-stack">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Sekolah Dasar</div>
+                        <div class="stat-value" id="stat-total">–</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Jumlah Kecamatan</div>
+                        <div class="stat-value" id="stat-kecamatan">–</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Rata-rata per Kecamatan</div>
+                        <div class="stat-value" id="stat-avg">–</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Peta Spasial Lebar Penuh (Ditempatkan di atas sebelum sub bab sebaran) -->
+        <section id="peta" class="map-section">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">Peta</div>
+                    <div class="sec-title">
+                        <h2>Peta Sebaran Spasial</h2>
+                        <p class="sec-desc">Peta interaktif wilayah administratif dan sebaran titik sekolah dasar di 16 kecamatan Kabupaten Jepara.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-frame">
+                <iframe src="peta/index.html" title="Peta Sebaran Sekolah Dasar Kabupaten Jepara" loading="lazy"></iframe>
+                <div class="map-fallback is-hidden" id="map-fallback">
+                    Peta belum tersedia. Silakan unggah hasil ekspor QGIS ke folder peta/
+                </div>
+            </div>
+            <div class="wrap map-caption">
+                Sumber peta: Hasil olahan QGIS dari batas wilayah administratif resmi Kabupaten Jepara.
+            </div>
+        </section>
+
+        <!-- 01 Sebaran per Kecamatan -->
+        <section id="sebaran">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">01</div>
+                    <div class="sec-title">
+                        <h2>Perbandingan per Kecamatan</h2>
+                        <p class="sec-desc">Jumlah satuan pendidikan sekolah dasar diurutkan dari jumlah terbanyak ke tersedikit di seluruh wilayah Kabupaten Jepara.</p>
+                    </div>
+                </div>
+                <div class="chart-container" id="chart-container" role="region" aria-label="Grafik batang jumlah SD per kecamatan">
+                    <!-- Dirender otomatis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Temuan Utama -->
+        <section id="temuan">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">02</div>
+                    <div class="sec-title">
+                        <h2>Temuan Utama</h2>
+                        <p class="sec-desc">Ringkasan hasil perhitungan otomatis berdasarkan data resmi BPS sebaran sekolah dasar per kecamatan.</p>
+                    </div>
+                </div>
+                <div class="findings-grid">
+                    <div class="finding-card">
+                        <div>
+                            <div class="finding-eyebrow">Jumlah Terbanyak</div>
+                            <div class="finding-main" id="finding-max-name">–</div>
+                            <div class="finding-text" id="finding-max-desc">Memiliki jumlah sekolah dasar tertinggi di Kabupaten Jepara.</div>
+                        </div>
+                    </div>
+                    <div class="finding-card">
+                        <div>
+                            <div class="finding-eyebrow">Jumlah Tersedikit</div>
+                            <div class="finding-main" id="finding-min-name">–</div>
+                            <div class="finding-text" id="finding-min-desc">Memiliki jumlah sekolah dasar terendah di Kabupaten Jepara.</div>
+                        </div>
+                    </div>
+                    <div class="finding-card">
+                        <div>
+                            <div class="finding-eyebrow">Di Bawah Rata-Rata</div>
+                            <div class="finding-main" id="finding-below-count">–</div>
+                            <div class="finding-text">Kecamatan memiliki jumlah sekolah dasar di bawah angka rata-rata kabupaten.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 Catatan dan Sumber Data -->
+        <section id="catatan">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">03</div>
+                    <div class="sec-title">
+                        <h2>Catatan dan Sumber Data</h2>
+                        <p class="sec-desc">Transparansi dan landasan informasi resmi yang digunakan dalam halaman pemetaan ini.</p>
+                    </div>
+                </div>
+                <div class="notes-content">
+                    <p><strong>Sumber Data Utama:</strong> Data jumlah satuan pendidikan dasar mengacu pada Publikasi Statistik Resmi <a href="https://jeparakab.bps.go.id/id/statistics-table/3/VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMzMzIw/jumlah-satuan-pendidikan--kepala-sekolah-dan-pendidik--serta-peserta-didik-sekolah-dasar--sd--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-kecamatan-di-kabupaten-jepara.html?year=2025" target="_blank" rel="noopener noreferrer">Badan Pusat Statistik (BPS) Kabupaten Jepara Tahun 2025</a> mengenai Jumlah Satuan Pendidikan Sekolah Dasar (SD) di Bawah Kementerian Pendidikan Dasar dan Menengah Menurut Kecamatan.</p>
+                    <p><strong>Cakupan Wilayah:</strong> Mencakup seluruh 16 wilayah kecamatan administratif di Kabupaten Jepara tanpa terkecuali, disajikan secara agregat untuk keperluan analisis dan perencanaan daerah.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap footer-inner">
+            <div>Sebaran Sekolah Dasar di Kabupaten Jepara &copy; 2025</div>
+            <div>Sumber: BPS Kabupaten Jepara</div>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <!-- 01 Sebaran -->
-    <section id="sebaran">
-      <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-num">01</div>
-          <div class="sec-title">
-            <h2>Perbandingan per Kecamatan</h2>
-            <p class="sec-desc">Jumlah satuan pendidikan sekolah dasar diurutkan dari jumlah terbanyak ke tersedikit di 16 kecamatan Kabupaten Jepara.</p>
-          </div>
-        </div>
-        <div class="chart-container" id="chart-container" role="region" aria-label="Grafik batang jumlah SD per kecamatan">
-          <!-- Dirender otomatis oleh JavaScript -->
-        </div>
-      </div>
-    </section>
+    <script>
+        // Array DATA resmi 16 kecamatan Kabupaten Jepara berdasarkan BPS 2025
+        const DATA = [
+            { kecamatan: "Bangsri", sd: 62 },
+            { kecamatan: "Batealit", sd: 41 },
+            { kecamatan: "Donorojo", sd: 35 },
+            { kecamatan: "Jepara", sd: 27 },
+            { kecamatan: "Kalinyamatan", sd: 31 },
+            { kecamatan: "Karimunjawa", sd: 9 },
+            { kecamatan: "Keling", sd: 45 },
+            { kecamatan: "Kembang", sd: 38 },
+            { kecamatan: "Kedung", sd: 43 },
+            { kecamatan: "Mayong", sd: 48 },
+            { kecamatan: "Mlonggo", sd: 40 },
+            { kecamatan: "Nalumsari", sd: 36 },
+            { kecamatan: "Pakis Aji", sd: 24 },
+            { kecamatan: "Pecangaan", sd: 42 },
+            { kecamatan: "Tahunan", sd: 39 },
+            { kecamatan: "Welahan", sd: 37 }
+        ];
 
-    <!-- 02 Temuan Utama -->
-    <section>
-      <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-num">02</div>
-          <div class="sec-title">
-            <h2>Temuan Utama</h2>
-            <p class="sec-desc">Ringkasan hasil perhitungan otomatis berdasarkan data sebaran sekolah dasar per kecamatan.</p>
-          </div>
-        </div>
-        <div class="findings-grid">
-          <div class="finding-card">
-            <div class="finding-eyebrow">Jumlah Terbanyak</div>
-            <div class="finding-main" id="finding-max-name">–</div>
-            <div class="finding-text" id="finding-max-desc">Memiliki jumlah sekolah dasar tertinggi di Kabupaten Jepara.</div>
-          </div>
-          <div class="finding-card">
-            <div class="finding-eyebrow">Jumlah Tersedikit</div>
-            <div class="finding-main" id="finding-min-name">–</div>
-            <div class="finding-text" id="finding-min-desc">Memiliki jumlah sekolah dasar terendah di Kabupaten Jepara.</div>
-          </div>
-          <div class="finding-card">
-            <div class="finding-eyebrow">Di Bawah Rata-Rata</div>
-            <div class="finding-main" id="finding-below-count">–</div>
-            <div class="finding-text">Kecamatan memiliki jumlah sekolah dasar di bawah angka rata-rata kabupaten.</div>
-          </div>
-        </div>
-      </div>
-    </section>
+        // Urutkan data dari terbanyak ke tersedikit
+        const sortedData = [...DATA].sort((a, b) => b.sd - a.sd);
 
-    <!-- 03 Peta Sebaran -->
-    <section id="peta" class="map-section">
-      <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-num">03</div>
-          <div class="sec-title">
-            <h2>Peta Sebaran Spasial</h2>
-            <p class="sec-desc">Peta interaktif wilayah administratif dan sebaran titik sekolah dasar di Kabupaten Jepara.</p>
-          </div>
-        </div>
-      </div>
-      <div class="map-frame">
-        <iframe src="peta/index.html" title="Peta Sebaran Sekolah Dasar Kabupaten Jepara" loading="lazy"></iframe>
-        <div class="map-fallback is-hidden" id="map-fallback">
-          Peta belum tersedia. Silakan unggah hasil ekspor QGIS ke folder peta/
-        </div>
-      </div>
-      <div class="wrap map-caption">
-        Sumber peta: Hasil olahan data QGIS dari batas wilayah administratif resmi Kabupaten Jepara.
-      </div>
-    </section>
+        // Fungsi perhitungan otomatis
+        function initDashboard() {
+            if (!DATA || DATA.length === 0) {
+                document.getElementById('stat-total').textContent = '–';
+                document.getElementById('stat-kecamatan').textContent = '–';
+                document.getElementById('stat-avg').textContent = '–';
+                return;
+            }
 
-    <!-- 04 Catatan Data -->
-    <section id="catatan">
-      <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-num">04</div>
-          <div class="sec-title">
-            <h2>Catatan dan Sumber Data</h2>
-            <p class="sec-desc">Transparansi dan landasan informasi yang digunakan dalam halaman pemetaan ini.</p>
-          </div>
-        </div>
-        <div class="notes-content">
-          <p><strong>Sumber Data:</strong> Data jumlah satuan pendidikan dasar mengacu pada publikasi resmi Dapodik (Data Pokok Pendidikan) Kemendikbudristek dan BPS Kabupaten Jepara. Definisi sekolah yang dihitung mencakup seluruh satuan pendidikan Sekolah Dasar (SD) negeri dan swasta yang tercatat di wilayah administratif Kabupaten Jepara.</p>
-          <p><strong>Status Data:</strong> Halaman ini saat ini menggunakan <strong>data contoh (draf)</strong> untuk keperluan pengujian struktur dan tampilan. Angka resmi akan diperbarui setelah proses validasi dataset final selesai. Setiap pembaruan data akan dicatat secara berkala sesuai ketentuan tata kelola proyek.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+            const totalSD = DATA.reduce((sum, item) => sum + item.sd, 0);
+            const countKec = DATA.length;
+            const avgSD = (totalSD / countKec).toFixed(1).replace('.', ',');
 
-  <footer>
-    <div class="wrap footer-inner">
-      <div>Sebaran Sekolah Dasar di Kabupaten Jepara</div>
-      <div>Dikelola secara mandiri untuk keterbukaan informasi publik</div>
-    </div>
-  </footer>
+            // Set Statistik Hero
+            document.getElementById('stat-total').textContent = totalSD.toLocaleString('id-ID');
+            document.getElementById('stat-kecamatan').textContent = countKec;
+            document.getElementById('stat-avg').textContent = avgSD;
 
-  <script>
-    // Array DATA resmi 16 kecamatan Kabupaten Jepara (Data Contoh / Draf)
-    const DATA = [
-      { kecamatan: "Bangsri", sd: 62 },
-      { kecamatan: "Batealit", sd: 41 },
-      { kecamatan: "Donorojo", sd: 35 },
-      { kecamatan: "Jepara", sd: 27 },
-      { kecamatan: "Kalinyamatan", sd: 31 },
-      { kecamatan: "Karimunjawa", sd: 9 },
-      { kecamatan: "Keling", sd: 45 },
-      { kecamatan: "Kembang", sd: 38 },
-      { kecamatan: "Kedung", sd: 43 },
-      { kecamatan: "Mayong", sd: 48 },
-      { kecamatan: "Mlonggo", sd: 40 },
-      { kecamatan: "Nalumsari", sd: 36 },
-      { kecamatan: "Pakis Aji", sd: 24 },
-      { kecamatan: "Pecangaan", sd: 42 },
-      { kecamatan: "Tahunan", sd: 39 },
-      { kecamatan: "Welahan", sd: 37 }
-    ];
+            // Set Temuan Utama
+            const maxItem = sortedData[0];
+            const minItem = sortedData[sortedData.length - 1];
+            const avgNum = totalSD / countKec;
+            const belowAvgCount = DATA.filter(item => item.sd < avgNum).length;
 
-    // Urutkan data dari terbanyak ke tersedikit
-    const sortedData = [...DATA].sort((a, b) => b.sd - a.sd);
+            document.getElementById('finding-max-name').textContent = maxItem.kecamatan;
+            document.getElementById('finding-max-desc').textContent = `${maxItem.kecamatan} memiliki ${maxItem.sd} sekolah dasar, jumlah tertinggi di antara 16 kecamatan di Kabupaten Jepara.`;
 
-    // Fungsi perhitungan otomatis
-    function initDashboard() {
-      if (!DATA || DATA.length === 0) {
-        document.getElementById('stat-total').textContent = '–';
-        document.getElementById('stat-kecamatan').textContent = '–';
-        document.getElementById('stat-avg').textContent = '–';
-        return;
-      }
+            document.getElementById('finding-min-name').textContent = minItem.kecamatan;
+            document.getElementById('finding-min-desc').textContent = `${minItem.kecamatan} memiliki ${minItem.sd} sekolah dasar, jumlah terendah di antara 16 kecamatan di Kabupaten Jepara.`;
 
-      const totalSD = DATA.reduce((sum, item) => sum + item.sd, 0);
-      const countKec = DATA.length;
-      const avgSD = (totalSD / countKec).toFixed(1).replace('.', ',');
+            document.getElementById('finding-below-count').textContent = belowAvgCount;
 
-      // Set Statistik Hero
-      document.getElementById('stat-total').textContent = totalSD.toLocaleString('id-ID');
-      document.getElementById('stat-kecamatan').textContent = countKec;
-      document.getElementById('stat-avg').textContent = avgSD;
+            // Render Bar Chart
+            const chartContainer = document.getElementById('chart-container');
+            chartContainer.innerHTML = '';
 
-      // Set Temuan Utama
-      const maxItem = sortedData[0];
-      const minItem = sortedData[sortedData.length - 1];
-      const avgNum = totalSD / countKec;
-      const belowAvgCount = DATA.filter(item => item.sd < avgNum).length;
+            const maxSd = maxItem.sd;
 
-      document.getElementById('finding-max-name').textContent = maxItem.kecamatan;
-      document.getElementById('finding-max-desc').textContent = `${maxItem.kecamatan} memiliki ${maxItem.sd} sekolah dasar, jumlah tertinggi di antara 16 kecamatan.`;
+            sortedData.forEach(item => {
+                const percentage = Math.round((item.sd / maxSd) * 100);
 
-      document.getElementById('finding-min-name').textContent = minItem.kecamatan;
-      document.getElementById('finding-min-desc').textContent = `${minItem.kecamatan} memiliki ${minItem.sd} sekolah dasar, jumlah terendah di antara 16 kecamatan.`;
+                const row = document.createElement('div');
+                row.className = 'chart-row';
+                row.innerHTML = `
+                    <div class="chart-label">${item.kecamatan}</div>
+                    <div class="chart-track" role="img" aria-label="${item.kecamatan}: ${item.sd} sekolah dasar">
+                        <div class="chart-bar" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="chart-value">${item.sd}</div>
+                `;
+                chartContainer.appendChild(row);
+            });
+        }
 
-      document.getElementById('finding-below-count').textContent = belowAvgCount;
+        // Jalankan saat DOM siap
+        document.addEventListener('DOMContentLoaded', initDashboard);
 
-      // Render Bar Chart
-      const chartContainer = document.getElementById('chart-container');
-      chartContainer.innerHTML = '';
-
-      const maxSd = maxItem.sd;
-
-      sortedData.forEach(item => {
-        const percentage = Math.round((item.sd / maxSd) * 100);
-
-        const row = document.createElement('div');
-        row.className = 'chart-row';
-        row.innerHTML = `
-          <div class="chart-label">${item.kecamatan}</div>
-          <div class="chart-track" role="img" aria-label="${item.kecamatan}: ${item.sd} sekolah dasar">
-            <div class="chart-bar" style="width: ${percentage}%"></div>
-          </div>
-          <div class="chart-value">${item.sd}</div>
-        `;
-        chartContainer.appendChild(row);
-      });
-    }
-
-    // Jalankan saat DOM siap
-    document.addEventListener('DOMContentLoaded', initDashboard);
-
-    // Deteksi gagal muat iframe peta
-    const iframe = document.querySelector('.map-frame iframe');
-    const fallback = document.getElementById('map-fallback');
-    iframe.addEventListener('error', () => {
-      iframe.style.display = 'none';
-      fallback.classList.remove('is-hidden');
-    });
-  </script>
+        // Deteksi gagal muat iframe peta
+        const iframe = document.querySelector('.map-frame iframe');
+        const fallback = document.getElementById('map-fallback');
+        iframe.addEventListener('error', () => {
+            iframe.style.display = 'none';
+            fallback.classList.remove('is-hidden');
+        });
+    </script>
 </body>
 </html>

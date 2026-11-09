@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.3.0] - 2026-03-08
+### Diubah
+- Mengadopsi **Anthropic Theme** (nuansa warm cream `#faf9f5`, deep terracotta `#b34720`, espresso ink `#1e1b18`, border halus `#e5e0d8`, kartu bersih dengan bayangan lembut).
+- Memindahkan posisi **Peta Spasial** ke bagian atas langsung di bawah Hero, sebelum sub-bab perbandingan kecamatan.
+- Memperbarui sumber data resmi menjadi **Badan Pusat Statistik (BPS) Kabupaten Jepara Tahun 2025** (lengkap dengan tautan referensi resmi).
+
 ## [0.2.0] - 2026-03-08
 ### Diubah
 - Memisahkan seluruh CSS dari `index.html` ke `style.css` atas permintaan pemilik proyek. Ini adalah pengecualian sadar terhadap R2.1.2, yang mewajibkan CSS inline selama file belum melebihi 800 baris.

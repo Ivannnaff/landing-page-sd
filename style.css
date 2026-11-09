@@ -1,10 +1,11 @@
 :root {
-  --paper: #f3efe6;
-  --paper-deep: #e9e3d4;
-  --ink: #1c1a16;
-  --ink-soft: #5b564b;
-  --rule: #cfc7b5;
-  --accent: #9a3f22;
+  --paper: #faf9f5;
+  --paper-deep: #f2eee9;
+  --ink: #1e1b18;
+  --ink-soft: #68635d;
+  --rule: #e5e0d8;
+  --accent: #b34720; /* Anthropic Terracotta */
+  --card-bg: #ffffff;
 }
 
 *,
@@ -49,30 +50,47 @@ iframe:focus-visible {
   margin: 0 auto;
 }
 
-/* Top bar */
+/* Top bar (Anthropic style header) */
 .topbar {
   border-bottom: 1px solid var(--rule);
   background-color: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background-color: rgba(250, 249, 245, 0.9);
 }
 
 .topbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 60px;
+  height: 64px;
 }
 
 .brand {
   font-family: 'Newsreader', serif;
   font-weight: 500;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--ink);
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
 }
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 28px;
   list-style: none;
 }
 
@@ -81,6 +99,7 @@ iframe:focus-visible {
   align-items: center;
   min-height: 44px;
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--ink-soft);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -95,20 +114,19 @@ iframe:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     height: auto;
-    padding: 10px 0;
-    gap: 2px;
+    padding: 12px 0;
+    gap: 4px;
   }
 
   .nav-links {
     flex-wrap: wrap;
-    gap: 0 18px;
+    gap: 0 16px;
   }
 }
 
 /* Hero / ringkasan */
 .hero {
-  padding: clamp(56px, 8vw, 104px) 0;
-  border-bottom: 1px solid var(--rule);
+  padding: clamp(56px, 8vw, 96px) 0 48px 0;
 }
 
 .hero-grid {
@@ -131,15 +149,16 @@ iframe:focus-visible {
   letter-spacing: 0.08em;
   color: var(--accent);
   margin-bottom: 16px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 h1 {
   font-family: 'Newsreader', serif;
   font-weight: 500;
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: clamp(38px, 5.5vw, 68px);
   line-height: 1.1;
   margin-bottom: 24px;
+  letter-spacing: -0.01em;
 }
 
 .lede {
@@ -151,34 +170,44 @@ h1 {
 .stats-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--rule);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
 
 .stat-item {
-  border-top: 2px solid var(--ink);
   border-bottom: 1px solid var(--rule);
-  padding: 14px 0;
+  padding-bottom: 12px;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .stat-label {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
 }
 
 .stat-value {
   font-family: 'Newsreader', serif;
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 500;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 @media (max-width: 560px) {
   .stat-value {
-    font-size: 2.25rem;
+    font-size: 2rem;
   }
 }
 
@@ -188,32 +217,35 @@ h1 {
   color: var(--accent);
   border-left: 2px solid var(--accent);
   padding-left: 12px;
+  background-color: rgba(179, 71, 32, 0.04);
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 
 /* Bagian umum */
 section {
-  padding: clamp(56px, 8vw, 104px) 0;
-  border-bottom: 1px solid var(--rule);
+  padding: clamp(48px, 7vw, 88px) 0;
+  border-top: 1px solid var(--rule);
 }
 
 .sec-header {
   display: grid;
   grid-template-columns: 120px 1fr;
   gap: 24px;
-  margin-bottom: 48px;
+  margin-bottom: 40px;
 }
 
 @media (max-width: 768px) {
   .sec-header {
     grid-template-columns: 1fr;
     gap: 8px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 }
 
 .sec-num {
   font-family: 'Newsreader', serif;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   color: var(--accent);
   font-weight: 500;
 }
@@ -221,9 +253,9 @@ section {
 .sec-title h2 {
   font-family: 'Newsreader', serif;
   font-weight: 500;
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(26px, 3.2vw, 36px);
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .sec-desc {
@@ -232,144 +264,26 @@ section {
   max-width: 60ch;
 }
 
-/* 01 Grafik batang */
-.chart-container {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.chart-row {
-  display: grid;
-  grid-template-columns: 160px 1fr 56px;
-  align-items: center;
-  gap: 16px;
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--rule);
-}
-
-@media (max-width: 560px) {
-  .chart-row {
-    grid-template-columns: 120px 1fr 48px;
-    gap: 10px;
-    font-size: 0.9375rem;
-  }
-}
-
-.chart-label {
-  font-weight: 500;
-}
-
-.chart-track {
-  background-color: var(--paper-deep);
-  height: 14px;
-  width: 100%;
-  overflow: hidden;
-}
-
-.chart-bar {
-  background-color: var(--ink);
-  height: 100%;
-  width: 0;
-  transition: background-color 0.2s ease;
-}
-
-.chart-row:hover .chart-bar {
-  background-color: var(--accent);
-}
-
-.chart-value {
-  font-family: 'Newsreader', serif;
-  font-size: 1.125rem;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.chart-empty {
-  padding: 24px 0;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-/* 02 Temuan utama */
-.findings-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-@media (max-width: 860px) {
-  .findings-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
-.finding-card {
-  padding-right: 24px;
-  border-right: 1px solid var(--rule);
-}
-
-.finding-card:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-@media (max-width: 860px) {
-  .finding-card {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 24px;
-  }
-
-  .finding-card:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-}
-
-.finding-eyebrow {
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
-  margin-bottom: 12px;
-}
-
-.finding-main {
-  font-family: 'Newsreader', serif;
-  font-size: 2rem;
-  font-weight: 500;
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-
-.finding-text {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-/* 03 Peta lebar penuh */
+/* 01 Peta lebar penuh (Dipindah ke atas di bawah hero) */
 .map-section {
-  padding: clamp(56px, 8vw, 104px) 0 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 48px 0 64px 0;
+  border-top: 1px solid var(--rule);
 }
 
 .map-frame {
   width: 100%;
-  height: clamp(480px, 82vh, 900px);
+  height: clamp(480px, 80vh, 850px);
   background-color: var(--paper-deep);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  margin-top: 36px;
+  margin-top: 28px;
   position: relative;
 }
 
 @media (max-width: 560px) {
   .map-frame {
-    height: 70vh;
-    min-height: 420px;
+    height: 65vh;
+    min-height: 380px;
   }
 }
 
@@ -396,9 +310,126 @@ section {
 }
 
 .map-caption {
-  padding: 16px 0 clamp(56px, 8vw, 104px);
+  padding-top: 16px;
   font-size: 0.875rem;
   color: var(--ink-soft);
+}
+
+/* 02 Grafik batang (Sub-bab 01) */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 56px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.chart-row:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 560px) {
+  .chart-row {
+    grid-template-columns: 120px 1fr 48px;
+    gap: 10px;
+    font-size: 0.9375rem;
+  }
+}
+
+.chart-label {
+  font-weight: 500;
+}
+
+.chart-track {
+  background-color: var(--paper-deep);
+  height: 12px;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  background-color: var(--ink);
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.chart-row:hover .chart-bar {
+  background-color: var(--accent);
+}
+
+.chart-value {
+  font-family: 'Newsreader', serif;
+  font-size: 1.125rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-empty {
+  padding: 24px 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* 03 Temuan utama */
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 860px) {
+  .findings-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.finding-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.finding-eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.finding-main {
+  font-family: 'Newsreader', serif;
+  font-size: 1.875rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.finding-text {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 /* 04 Catatan dan sumber */
@@ -409,18 +440,29 @@ section {
   gap: 16px;
   color: var(--ink-soft);
   font-size: 0.9375rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
 
 .notes-content p {
   line-height: 1.7;
 }
 
+.notes-content a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 /* Footer */
 footer {
   border-top: 1px solid var(--rule);
-  padding: 32px 0;
+  padding: 36px 0;
   font-size: 0.8125rem;
   color: var(--ink-soft);
+  background-color: var(--paper-deep);
 }
 
 .footer-inner {

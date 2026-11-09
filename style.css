@@ -53,11 +53,7 @@ iframe:focus-visible {
 /* Top bar (Anthropic style header) */
 .topbar {
   border-bottom: 1px solid var(--rule);
-  background-color: rgba(250, 249, 245, 0.95);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(8px);
+  background-color: var(--paper);
 }
 
 .topbar-inner {
@@ -70,21 +66,9 @@ iframe:focus-visible {
 .brand {
   font-family: 'Newsreader', serif;
   font-weight: 500;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: var(--ink);
   text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent);
-  border-radius: 50%;
 }
 
 .nav-links {
@@ -169,22 +153,16 @@ h1 {
 .stats-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background-color: var(--card-bg);
-  border: 1px solid var(--rule);
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
 
 .stat-item {
+  padding: 12px 0;
   border-bottom: 1px solid var(--rule);
-  padding-bottom: 12px;
 }
 
-.stat-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.stat-item:first-child {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
 }
 
 .stat-label {
@@ -271,7 +249,7 @@ section {
 
 .map-frame {
   width: 100%;
-  height: clamp(480px, 80vh, 850px);
+  height: clamp(480px, 82vh, 900px);
   background-color: var(--paper-deep);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
@@ -281,8 +259,8 @@ section {
 
 @media (max-width: 560px) {
   .map-frame {
-    height: 65vh;
-    min-height: 380px;
+    height: 70vh;
+    min-height: 420px;
   }
 }
 
@@ -314,16 +292,10 @@ section {
   color: var(--ink-soft);
 }
 
-/* 01 Grafik batang (Sebaran per Kecamatan) */
+/* 02 Grafik batang (Sebaran per Kecamatan) */
 .chart-container {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background-color: var(--card-bg);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
 
 .chart-row {
@@ -331,7 +303,7 @@ section {
   grid-template-columns: 160px 1fr 56px;
   align-items: center;
   gap: 16px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px dashed var(--rule);
 }
 
@@ -341,7 +313,7 @@ section {
 
 @media (max-width: 560px) {
   .chart-row {
-    grid-template-columns: 120px 1fr 48px;
+    grid-template-columns: 110px 1fr 44px;
     gap: 10px;
     font-size: 0.9375rem;
   }
@@ -353,9 +325,8 @@ section {
 
 .chart-track {
   background-color: var(--paper-deep);
-  height: 12px;
+  height: 14px;
   width: 100%;
-  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -363,7 +334,6 @@ section {
   background-color: var(--ink);
   height: 100%;
   width: 0;
-  border-radius: 6px;
   transition: background-color 0.2s ease;
 }
 
@@ -384,29 +354,47 @@ section {
   font-size: 0.9375rem;
 }
 
-/* 02 Temuan utama */
+/* 03 Temuan utama */
 .findings-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+}
+
+.finding-card {
+  padding: 0 32px;
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.finding-card:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.finding-card:last-child {
+  padding-right: 0;
 }
 
 @media (max-width: 860px) {
   .findings-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
-}
 
-.finding-card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  .finding-card {
+    padding: 24px 0;
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .finding-card:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .finding-card:last-child {
+    padding-bottom: 0;
+  }
 }
 
 .finding-eyebrow {
@@ -431,19 +419,14 @@ section {
   font-size: 0.9375rem;
 }
 
-/* 03 Catatan dan sumber */
+/* 04 Catatan dan sumber */
 .notes-content {
   max-width: 70ch;
   display: flex;
   flex-direction: column;
   gap: 16px;
   color: var(--ink-soft);
-  font-size: 0.9375rem;
-  background-color: var(--card-bg);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 32px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  font-size: 0.875rem;
 }
 
 .notes-content p {

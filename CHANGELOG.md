@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.4.1] - 2026-03-08
+### Diubah
+- Menonaktifkan interaksi *mouse wheel zoom* pada peta QGIS (`mouseWheelZoom: false`) agar pengguna dapat melakukan *scrolling* halaman dengan lancar tanpa terperangkap di dalam iframe peta.
+- Menambahkan tombol reset tampilan awal (ikon 🏠) di pojok kiri atas peta untuk memudahkan pengguna mengembalikan posisi peta ke cakupan wilayah Kabupaten Jepara.
+
 ## [0.4.0] - 2026-03-08
 ### Diubah
 - Memperbarui `DATA` dan struktur perbandingan di `index.html` serta `style.css` untuk menyertakan **jumlah murid SD** dan **rasio murid per SD** per kecamatan sesuai pembaruan `prd.md` dan `design.md` v0.3.

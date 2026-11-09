@@ -17,6 +17,7 @@ var expandedAttribution = new ol.control.Attribution({
 });
 
 var map = new ol.Map({
+    interactions: ol.interaction.defaults({mouseWheelZoom:false}),
     controls: ol.control.defaults({attribution:false}).extend([
         expandedAttribution
     ]),
@@ -352,3 +353,7 @@ var qgis2webAttribution = document.createElement('li');
 qgis2webAttribution.innerHTML = '<a href="https://github.com/tomchadwin/qgis2web">qgis2web</a>';
 attributionList.insertBefore(qgis2webAttribution, firstLayerAttribution);
 
+
+function resetMap() {
+    map.getView().fit([12263302.045671, -758345.638975, 12353906.304152, -638410.639279], map.getSize());
+}

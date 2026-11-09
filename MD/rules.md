@@ -28,6 +28,12 @@ Kata **wajib** berarti tidak boleh dilanggar. Kata **dilarang** berarti tidak bo
 
 **R1.10** Batas wilayah dan titik sekolah wajib memiliki lisensi penggunaan yang jelas. Jika lisensi tidak diketahui, dilarang mempublikasikannya.
 
+**R1.11** Jumlah murid dan jumlah SD wajib berasal dari tahun data dan sumber yang sama. Jika tahunnya berbeda, dilarang menghitung rasio dan wajib menuliskan perbedaannya di catatan sumber.
+
+**R1.12** Rasio murid per SD dihitung sebagai jumlah murid dibagi jumlah SD pada kecamatan yang sama, dibulatkan satu desimal. Jika jumlah SD nol, rasio ditampilkan sebagai "–" dan dilarang dihitung.
+
+**R1.13** Rata-rata murid per SD kabupaten dihitung dari total murid dibagi total SD, bukan dari rata-rata rasio kecamatan.
+
 ---
 
 ## 2. Aturan Kode
@@ -40,7 +46,7 @@ Kata **wajib** berarti tidak boleh dilanggar. Kata **dilarang** berarti tidak bo
 
 **R2.1.3** Peta QGIS wajib berada di subfolder `peta/` dan diakses melalui iframe. Dilarang mengubah isi folder ekspor QGIS secara manual kecuali untuk memperbaiki tautan rusak.
 
-**R2.1.4** Data sumber ditaruh di satu tempat: array `DATA` di bagian atas script. Dilarang menyebar data ke banyak tempat dalam HTML.
+**R2.1.4** Data sumber ditaruh di satu tempat: array `DATA` di bagian atas script, dengan field `sd` (jumlah SD) dan `murid` (jumlah murid SD). Dilarang menyebar data ke banyak tempat dalam HTML.
 
 ### 2.2 JavaScript
 
@@ -142,6 +148,8 @@ Kata **wajib** berarti tidak boleh dilanggar. Kata **dilarang** berarti tidak bo
 
 **R4.8** Dilarang menilai kecamatan sebagai baik atau buruk berdasarkan jumlah sekolah. Gunakan kalimat deskriptif.
 
+**R4.10** Dilarang menyebut rasio murid per SD yang tinggi sebagai "kekurangan sekolah" atau "beban berlebih", dan rasio yang rendah sebagai "keunggulan", kecuali ada sumber dan konteks yang mendukung. Tulis rasio sebagai angka, misalnya "Rasio murid per SD di kecamatan ini adalah 152,3."
+
 **R4.9** Istilah teknis dijelaskan saat pertama muncul. Contoh: "Dapodik (Data Pokok Pendidikan)".
 
 ---
@@ -186,6 +194,8 @@ Kata **wajib** berarti tidak boleh dilanggar. Kata **dilarang** berarti tidak bo
 
 **R7.2** Dilarang menampilkan data pribadi siswa, guru, atau kepala sekolah. Data yang ditampilkan hanya agregat per kecamatan.
 
+**R7.5** Jumlah murid hanya boleh ditampilkan sebagai agregat per kecamatan atau kabupaten. Dilarang menampilkan jumlah murid per sekolah. Jika jumlah murid pada satu kecamatan atau sekolah sangat kecil, sehingga bisa mengarah ke individu, tandai atau gabungkan. Ambang angka kecil ditetapkan pemilik proyek (lihat prd.md bagian 14).
+
 **R7.3** Dilarang menampilkan nama sekolah individual tanpa izin atau sumber terbuka yang jelas. Jika fitur ini ditambahkan di fase 2, wajib ada pemeriksaan lisensi.
 
 **R7.4** Setiap sumber data dan peta wajib mencantumkan atribusi sesuai lisensinya.
@@ -224,3 +234,4 @@ Sebelum publikasi, pastikan:
 6. Halaman diuji di 375px, 768px, dan 1280px.
 7. Tidak ada teks placeholder yang tertinggal.
 8. Perubahan sudah dicatat di changelog.
+9. Jumlah murid dan jumlah SD berasal dari tahun data yang sama, dan rasio sudah dihitung ulang.

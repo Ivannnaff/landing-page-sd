@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.4.0] - 2026-03-08
+### Diubah
+- Memperbarui `DATA` dan struktur perbandingan di `index.html` serta `style.css` untuk menyertakan **jumlah murid SD** dan **rasio murid per SD** per kecamatan sesuai pembaruan `prd.md` dan `design.md` v0.3.
+- Menambahkan kolom perbandingan bar jumlah SD (`--ink`) dan bar jumlah murid (`--ink-soft`) lengkap dengan catatan skala yang berbeda.
+- Memperbarui kartu temuan utama untuk mencakup kecamatan dengan SD terbanyak, murid terbanyak, dan rasio murid per SD tertinggi.
+
 ## [0.3.1] - 2026-03-08
 ### Diubah
 - Memperbarui `DATA` di `index.html` dengan angka resmi BPS 2025/2026 (SD Negeri dan Swasta) sesuai tabel `VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMzMzIw`: total 571 sekolah di 16 kecamatan (Mayong dan Welahan tertinggi 45, Karimunjawa terendah 14).

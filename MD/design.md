@@ -45,6 +45,7 @@ Palet dibuat dari nuansa kertas dan tinta. Warna aksen dipakai sangat hemat.
 - Rasio pemakaian kira-kira: 85% kertas dan tinta, 10% garis, 5% aksen.
 - Aksen hanya untuk: nomor bagian, tautan, hover, dan satu elemen penting per layar.
 - Bar data memakai `--ink` secara default dan berpindah ke `--accent` hanya saat hover.
+- Bar jumlah murid memakai `--ink-soft` agar bisa dibedakan dari bar SD tanpa menambah warna baru.
 - Jangan memakai merah untuk menandai kecamatan "buruk". Sebaran jumlah sekolah bukan penilaian.
 
 ### Kontras
@@ -139,14 +140,19 @@ Warna pada peta QGIS harus diturunkan dari palet di atas, bukan warna default QG
 - Judul H2 dan keterangan pendek.
 - Nomor bagian berurutan. Jika bagian dihapus, nomor dihitung ulang.
 
-### 5.4 Bar chart horizontal
+### 5.4 Bar chart perbandingan SD dan murid
 
-- Satu baris per kecamatan: nama (160px), trek bar (fleksibel), nilai (56px, rata kanan).
+- Satu baris per kecamatan berisi: nama (140px), bar jumlah SD (fleksibel), nilai SD (56px, rata kanan), bar jumlah murid (fleksibel), nilai murid (84px, rata kanan), dan rasio murid per SD (72px, rata kanan).
+- Di atas grafik wajib ada keterangan: "Skala bar SD dan murid berbeda. Bandingkan nilainya, bukan panjang bar antarjenis."
+- Kolom: `grid-template-columns: 140px 1fr 56px 1fr 84px 72px`, dengan jarak 16px.
 - Trek: tinggi 14px, latar `--paper-deep`.
-- Bar: `--ink`, lebar proporsional terhadap nilai tertinggi.
+- Bar jumlah SD: `--ink`, lebar proporsional terhadap nilai SD tertinggi.
+- Bar jumlah murid: `--ink-soft`, lebar proporsional terhadap nilai murid tertinggi, dengan skala terpisah dari bar SD.
+- Rasio murid per SD ditulis sebagai angka saja, dengan satu desimal dan pemisah koma.
 - Pemisah antarbaris: garis putus-putus `--rule`.
 - Hover: bar berubah ke `--accent`. Transisi 0.2 detik, tidak ada efek lain.
-- Data diurutkan dari terbanyak ke tersedikit.
+- Data diurutkan dari jumlah SD terbanyak ke tersedikit. Urutan ini tetap dipakai saat pembaca melihat jumlah murid.
+- Di mobile, bar SD dan bar murid disusun vertikal dalam satu blok kecamatan.
 - Tidak ada sumbu, grid, atau legenda berlebihan. Nilai sudah tertulis di setiap baris.
 
 ### 5.5 Kartu temuan
@@ -236,3 +242,4 @@ Contoh yang ditolak:
 - [ ] Peta tampil dari tepi kiri ke tepi kanan di desktop, dan tidak terpotong di mobile.
 - [ ] Tautan `#peta` di navigasi atas menggulir ke bagian peta.
 - [ ] Tidak ada teks placeholder yang tertinggal (`[isi sumber]`, `–`).
+- [ ] Jumlah SD dan jumlah murid di grafik berasal dari tahun data yang sama, dan keterangan skala tampil.

@@ -1,6 +1,6 @@
 # PRD: Landing Page Sebaran Sekolah Dasar di Jepara
 
-**Versi:** 0.2 (draf, peta dipindah ke index.html)
+**Versi:** 0.3 (draf, menambahkan perbandingan jumlah SD dan murid)
 **Status:** Dalam pengembangan
 **Pemilik:** [isi nama]
 **Terakhir diperbarui:** [isi tanggal]
@@ -9,7 +9,7 @@
 
 ## 1. Ringkasan
 
-Landing page statis yang menyajikan informasi tentang sebaran sekolah dasar (SD) di Kabupaten Jepara, Jawa Tengah, per kecamatan. Halaman tunggal (`index.html`) berisi ringkasan angka, grafik batang perbandingan, temuan singkat, dan peta interaktif lebar penuh yang dibuat dengan QGIS dan ditampilkan melalui iframe.
+Landing page statis yang menyajikan informasi tentang sebaran dan perbandingan jumlah sekolah dasar (SD) dengan jumlah murid SD di Kabupaten Jepara, Jawa Tengah, per kecamatan. Halaman tunggal (`index.html`) berisi ringkasan angka, grafik batang perbandingan, temuan singkat, dan peta interaktif lebar penuh yang dibuat dengan QGIS dan ditampilkan melalui iframe.
 
 Produk ini bersifat informatif. Ia tidak mengumpulkan data dari pengguna dan tidak memiliki fitur akun.
 
@@ -32,6 +32,7 @@ Masalah yang diselesaikan:
 ### Tujuan produk
 
 - Pengguna dapat memahami sebaran SD per kecamatan dalam waktu kurang dari dua menit.
+- Pengguna dapat membandingkan jumlah SD dengan jumlah murid per kecamatan dan melihat rasio murid per SD.
 - Pengguna dapat melihat posisi spasial kecamatan melalui peta penuh.
 - Pengguna dapat mengetahui sumber dan tanggal data.
 
@@ -66,7 +67,10 @@ Kebutuhan: perbandingan kecamatan, temuan yang jelas, catatan status data.
 |---|---|---|
 | F1 | Menampilkan total SD, jumlah kecamatan, dan rata-rata per kecamatan | Wajib |
 | F2 | Menampilkan grafik batang jumlah SD per kecamatan, diurutkan dari tertinggi | Wajib |
-| F3 | Menampilkan tiga temuan utama (terbanyak, tersedikit, jumlah di bawah rata-rata) yang dihitung otomatis dari data | Wajib |
+| F2a | Menampilkan jumlah murid SD per kecamatan | Wajib |
+| F2b | Menampilkan rasio murid per SD per kecamatan, dihitung dari F2a dan F2 | Wajib |
+| F2c | Menampilkan jumlah SD dan jumlah murid dalam satu grafik perbandingan per kecamatan, dengan keterangan bahwa skala kedua bar berbeda | Wajib |
+| F3 | Menampilkan temuan utama (terbanyak, tersedikit, jumlah di bawah rata-rata, rasio murid per SD tertinggi dan terendah) yang dihitung otomatis dari data | Wajib |
 | F4 | Menampilkan peta lebar penuh (tepi kiri ke tepi kanan) di bagian 03 `index.html` melalui iframe | Wajib |
 | F5 | Tautan jangkar di navigasi atas menuju bagian peta (`#peta`) | Wajib |
 | F6 | Bagian sumber dan catatan status data | Wajib |
@@ -96,12 +100,12 @@ Kebutuhan: perbandingan kecamatan, temuan yang jelas, catatan status data.
 
 - Satu halaman (`index.html`) yang memuat ringkasan, grafik, temuan, dan peta lebar penuh dari hasil ekspor QGIS.
 - Halaman `peta.html` hanya sebagai cadangan dan tidak masuk alur utama.
-- Data jumlah SD per kecamatan di 16 kecamatan Kabupaten Jepara.
+- Data jumlah SD dan jumlah murid SD per kecamatan di 16 kecamatan Kabupaten Jepara.
 - Panduan pengisian data dan penggantian peta.
 
 ### Di luar lingkup (fase 1)
 
-- Data selain jumlah sekolah (siswa, guru, kondisi bangunan, akreditasi).
+- Data selain jumlah sekolah dan jumlah murid SD (guru, kondisi bangunan, akreditasi, jumlah murid per kelas).
 - Data tingkat pendidikan lain (TK, SMP, SMA).
 - Sistem admin atau CMS.
 - Input data oleh pengguna.
@@ -115,6 +119,7 @@ Kebutuhan: perbandingan kecamatan, temuan yang jelas, catatan status data.
 | Data | Sumber | Keterangan |
 |---|---|---|
 | Jumlah SD per kecamatan | Dapodik Kemendikbudristek atau BPS Kabupaten Jepara | Isi tahun data dan tanggal unduh |
+| Jumlah murid SD per kecamatan | Dapodik Kemendikbudristek atau BPS Kabupaten Jepara | Harus memakai tahun data yang sama dengan jumlah SD. Hanya agregat, tanpa data individu |
 | Batas kecamatan dan titik sekolah | Hasil olahan QGIS dari sumber batas wilayah resmi | Isi nama dataset dan lisensinya |
 
 ### Aturan data
@@ -142,7 +147,7 @@ Kebutuhan: perbandingan kecamatan, temuan yang jelas, catatan status data.
 | Bagian | Isi | Anchor |
 |---|---|---|
 | Hero | Judul, lede, tiga statistik | `#ringkasan` |
-| 01 Sebaran | Grafik batang per kecamatan | `#sebaran` |
+| 01 Sebaran | Grafik SD dan murid per kecamatan, dengan rasio | `#sebaran` |
 | 02 Temuan | Tiga kartu temuan otomatis | - |
 | 03 Peta | Peta lebar penuh (iframe) di luar container, tinggi responsif | `#peta` |
 | 04 Catatan | Sumber dan status data | `#catatan` |
@@ -158,7 +163,9 @@ Seluruh angka turunan dihitung dari array `DATA` di JavaScript:
 - **Rata-rata:** total dibagi jumlah kecamatan, ditampilkan satu desimal dengan koma.
 - **Terbanyak dan tersedikit:** kecamatan dengan nilai `sd` tertinggi dan terendah.
 - **Di bawah rata-rata:** jumlah kecamatan dengan nilai `sd` lebih kecil dari rata-rata.
-- **Lebar bar:** nilai kecamatan dibagi nilai tertinggi, dikali 100%.
+- **Lebar bar:** nilai kecamatan dibagi nilai tertinggi pada jenisnya sendiri, dikali 100%. Bar SD dan bar murid masing-masing memakai skala sendiri, dan keterangan wajib menyatakan hal ini.
+- **Rasio murid per SD:** jumlah murid dibagi jumlah SD pada kecamatan yang sama, dibulatkan satu desimal. Jika jumlah SD nol, tampilkan "–" dan jangan menghitung rasio.
+- **Rasio murid per SD kabupaten:** total murid dibagi total SD, bukan rata-rata rasio kecamatan.
 
 Jika terdapat dua kecamatan dengan nilai sama di posisi teratas atau terbawah, tampilkan kecamatan pertama sesuai urutan array. Tidak perlu menampilkan seri.
 
@@ -193,6 +200,7 @@ Jika terdapat dua kecamatan dengan nilai sama di posisi teratas atau terbawah, t
 | Ekspor QGIS memakai skrip pihak ketiga | Peta gagal di beberapa browser | Uji di Chrome, Firefox, dan Safari sebelum publikasi |
 | Angka contoh terpublikasi tanpa diganti | Informasi salah dan merugikan kredibilitas | Checklist publikasi wajib, dan status "data contoh" tampil di halaman |
 | Lisensi batas wilayah tidak jelas | Risiko hukum | Cantumkan sumber dan lisensi pada bagian catatan |
+| Jumlah murid dan jumlah SD berasal dari tahun atau definisi berbeda | Rasio menyesatkan | Gunakan tahun data yang sama, tulis definisinya di catatan, dan jangan hitung rasio jika tahunnya berbeda |
 
 ---
 
@@ -200,7 +208,7 @@ Jika terdapat dua kecamatan dengan nilai sama di posisi teratas atau terbawah, t
 
 | Fase | Isi | Keterangan |
 |---|---|---|
-| Fase 1 (MVP) | F1 hingga F7, N1 hingga N7 | Data resmi pertama, peta penuh |
+| Fase 1 (MVP) | F1 hingga F7 (termasuk F2a hingga F2c), N1 hingga N7 | Data resmi pertama, peta penuh |
 | Fase 2 | F8 hingga F10 | Unduhan CSV, halaman kecamatan, filter jenis sekolah |
 | Fase 3 | F11 | Terjemahan dan data tambahan |
 
@@ -219,3 +227,5 @@ Jika terdapat dua kecamatan dengan nilai sama di posisi teratas atau terbawah, t
 - Apakah sekolah swasta dan madrasah ibtidaiyah ikut dihitung sebagai SD? Jika tidak, bagaimana penamaannya di halaman?
 - Siapa yang akan memperbarui data setiap tahun?
 - Apakah peta boleh dipublikasikan dengan batas wilayah dari sumber yang sama?
+- Apakah jumlah murid mencakup kelas 1 hingga 6 saja, dan apakah murid madrasah ibtidaiyah ikut dihitung?
+- Berapa ambang jumlah murid kecil yang harus disembunyikan atau digabung untuk menjaga privasi (lihat R7.5)?

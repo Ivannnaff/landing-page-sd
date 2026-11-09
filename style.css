@@ -8,9 +8,7 @@
   --card-bg: #ffffff;
 }
 
-*,
-*::before,
-*::after {
+*,\n*::before,\n*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -241,7 +239,7 @@ section {
   max-width: 60ch;
 }
 
-/* Peta lebar penuh (Ditempatkan di atas tepat di bawah hero) */
+/* Peta lebar penuh */
 .map-section {
   padding: 40px 0 64px 0;
   border-top: 1px solid var(--rule);
@@ -292,17 +290,52 @@ section {
   color: var(--ink-soft);
 }
 
-/* 02 Grafik batang (Sebaran per Kecamatan) */
+/* Grafik perbandingan SD dan Murid */
 .chart-container {
   display: flex;
   flex-direction: column;
 }
 
+.chart-note {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.chart-header-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 56px 1fr 84px 72px;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.chart-header-row .num,
+.chart-row .chart-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-header-row .col-sd {
+  grid-column: 2 / span 2;
+}
+
+.chart-header-row .col-murid {
+  grid-column: 4 / span 2;
+}
+
 .chart-row {
   display: grid;
-  grid-template-columns: 160px 1fr 56px;
-  align-items: center;
+  grid-template-columns: 140px 1fr 56px 1fr 84px 72px;
   gap: 16px;
+  align-items: center;
   padding: 12px 0;
   border-bottom: 1px dashed var(--rule);
 }
@@ -311,11 +344,67 @@ section {
   border-bottom: none;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 960px) {
+  .chart-header-row,
   .chart-row {
-    grid-template-columns: 110px 1fr 44px;
+    grid-template-columns: 110px 1fr 44px 1fr 64px 56px;
     gap: 10px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .chart-header-row {
+    display: none;
+  }
+
+  .chart-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label label"
+      "sdtrack sdval"
+      "mdtrack mdval"
+      "ratio ratio";
+    row-gap: 8px;
+    padding: 16px 0;
+  }
+
+  .chart-label {
+    grid-area: label;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .chart-row > :nth-child(2) {
+    grid-area: sdtrack;
+  }
+
+  .chart-row > :nth-child(3) {
+    grid-area: sdval;
+  }
+
+  .chart-row > :nth-child(4) {
+    grid-area: mdtrack;
+  }
+
+  .chart-row > :nth-child(5) {
+    grid-area: mdval;
+  }
+
+  .chart-row > :nth-child(6) {
+    grid-area: ratio;
+    text-align: left;
     font-size: 0.9375rem;
+  }
+
+  .chart-value::before {
+    content: attr(data-label) " ";
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
   }
 }
 
@@ -331,30 +420,30 @@ section {
 }
 
 .chart-bar {
-  background-color: var(--ink);
   height: 100%;
   width: 0;
   transition: background-color 0.2s ease;
 }
 
-.chart-row:hover .chart-bar {
+.bar-sd {
+  background-color: var(--ink);
+}
+
+.bar-murid {
+  background-color: var(--ink-soft);
+}
+
+.chart-row:hover .bar-sd {
   background-color: var(--accent);
 }
 
 .chart-value {
   font-family: 'Newsreader', serif;
   font-size: 1.125rem;
-  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.chart-empty {
-  padding: 24px 0;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-/* 03 Temuan utama */
+/* Temuan utama */
 .findings-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -419,7 +508,7 @@ section {
   font-size: 0.9375rem;
 }
 
-/* 04 Catatan dan sumber */
+/* Catatan dan sumber */
 .notes-content {
   max-width: 70ch;
   display: flex;

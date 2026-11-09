@@ -107,42 +107,51 @@ export default function App() {
                     </div>
                 </section>
 
-                {/* 02 Perbandingan SD dan Murid per Kecamatan */}
+                {/* 02 Perbandingan SD dan Murid per Kecamatan (Card Layout) */}
                 <section id="sebaran">
                     <div className="wrap">
                         <div className="sec-header">
                             <div className="sec-num">02</div>
                             <div className="sec-title">
                                 <h2>Perbandingan per Kecamatan</h2>
-                                <p className="sec-desc">Jumlah satuan pendidikan sekolah dasar dan jumlah murid diurutkan dari jumlah SD terbanyak di seluruh wilayah Kabupaten Jepara.</p>
+                                <p className="sec-desc">Perbandingan jumlah satuan pendidikan sekolah dasar dan jumlah murid disajikan per wilayah kecamatan di Kabupaten Jepara.</p>
                             </div>
                         </div>
                         <div className="chart-container">
-                            <div className="chart-note">Skala bar SD dan murid berbeda. Bandingkan nilainya, bukan panjang bar antarjenis.</div>
-                            <div className="chart-header-row">
-                                <div>Kecamatan</div>
-                                <div className="col-sd">Jumlah SD</div>
-                                <div className="col-murid">Jumlah Murid</div>
-                                <div className="num">Rasio/SD</div>
-                            </div>
-                            <div role="region" aria-label="Grafik perbandingan jumlah SD dan murid per kecamatan">
+                            <div className="chart-note">Skala bar SD dan murid independen per metrik. Urutan diurutkan dari jumlah SD terbanyak.</div>
+                            
+                            <div className="comparison-grid">
                                 {sortedData.map(item => {
                                     const pctSd = Math.round((item.sd / maxSdVal) * 100);
                                     const pctMurid = Math.round((item.murid / maxMuridVal) * 100);
                                     const ratioVal = item.sd > 0 ? (item.murid / item.sd).toFixed(1).replace('.', ',') : '–';
 
                                     return (
-                                        <div key={item.kecamatan} className="chart-row">
-                                            <div className="chart-label">{item.kecamatan}</div>
-                                            <div className="chart-track" role="img" aria-label={`${item.kecamatan}: ${item.sd} sekolah dasar`}>
-                                                <div className="chart-bar bar-sd" style={{ width: `${pctSd}%` }}></div>
+                                        <div key={item.kecamatan} className="comparison-card">
+                                            <div className="comparison-header">
+                                                <div className="comparison-title">{item.kecamatan}</div>
+                                                <div className="comparison-ratio">Rasio: <strong>{ratioVal}</strong> murid/SD</div>
                                             </div>
-                                            <div className="chart-value" data-label="SD">{item.sd}</div>
-                                            <div className="chart-track" role="img" aria-label={`${item.kecamatan}: ${item.murid.toLocaleString('id-ID')} murid`}>
-                                                <div className="chart-bar bar-murid" style={{ width: `${pctMurid}%` }}></div>
+
+                                            <div className="comparison-metric">
+                                                <div className="metric-info">
+                                                    <span>Jumlah Sekolah Dasar</span>
+                                                    <span className="metric-value">{item.sd} SD</span>
+                                                </div>
+                                                <div className="chart-track" role="img" aria-label={`${item.kecamatan}: ${item.sd} sekolah dasar`}>
+                                                    <div className="chart-bar bar-sd" style={{ width: `${pctSd}%` }}></div>
+                                                </div>
                                             </div>
-                                            <div className="chart-value" data-label="Murid">{item.murid.toLocaleString('id-ID')}</div>
-                                            <div className="chart-value" data-label="Rasio murid per SD">{ratioVal}</div>
+
+                                            <div className="comparison-metric">
+                                                <div className="metric-info">
+                                                    <span>Jumlah Murid</span>
+                                                    <span className="metric-value">{item.murid.toLocaleString('id-ID')} murid</span>
+                                                </div>
+                                                <div className="chart-track" role="img" aria-label={`${item.kecamatan}: ${item.murid.toLocaleString('id-ID')} murid`}>
+                                                    <div className="chart-bar bar-murid" style={{ width: `${pctMurid}%` }}></div>
+                                                </div>
+                                            </div>
                                         </div>
                                     );
                                 })}

@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.5.1] - 2026-03-08
+### Diubah
+- Mengubah tampilan diagram/grafik perbandingan per kecamatan di `src/App.jsx` dan `src/index.css` dari tabel baris padat menjadi **kartu wilayah (editorial card layout)**. Setiap kecamatan kini memiliki kartu mandiri dengan bar visual terpisah untuk Jumlah SD dan Jumlah Murid, sehingga jauh lebih mudah dibaca, bersih, dan informatif.
+
 ## [0.5.0] - 2026-03-08
 ### Ditambahkan
 - Migrasi seluruh proyek ke **Vite + React** untuk pengembangan komponen yang lebih modular dan modern.

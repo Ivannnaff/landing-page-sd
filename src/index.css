@@ -310,7 +310,7 @@ section {
   color: var(--ink-soft);
 }
 
-/* Grafik perbandingan SD dan Murid */
+/* Grafik perbandingan SD dan Murid (Card-based layout) */
 .chart-container {
   display: flex;
   flex-direction: column;
@@ -323,118 +323,72 @@ section {
   font-style: italic;
 }
 
-.chart-header-row {
+.comparison-grid {
   display: grid;
-  grid-template-columns: 140px 1fr 56px 1fr 84px 72px;
-  gap: 16px;
-  align-items: center;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--ink);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
-  font-weight: 600;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-.chart-header-row .num,
-.chart-row .chart-value {
-  text-align: right;
+@media (max-width: 860px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comparison-card {
+  background-color: var(--card-bg, #ffffff);
+  border: 1px solid var(--rule);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+
+.comparison-title {
+  font-family: 'Newsreader', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.comparison-ratio {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
-.chart-header-row .col-sd {
-  grid-column: 2 / span 2;
+.comparison-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.chart-header-row .col-murid {
-  grid-column: 4 / span 2;
+.metric-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
 }
 
-.chart-row {
-  display: grid;
-  grid-template-columns: 140px 1fr 56px 1fr 84px 72px;
-  gap: 16px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px dashed var(--rule);
-}
-
-.chart-row:last-child {
-  border-bottom: none;
-}
-
-@media (max-width: 960px) {
-  .chart-header-row,
-  .chart-row {
-    grid-template-columns: 110px 1fr 44px 1fr 64px 56px;
-    gap: 10px;
-    font-size: 0.875rem;
-  }
-}
-
-@media (max-width: 700px) {
-  .chart-header-row {
-    display: none;
-  }
-
-  .chart-row {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "label label"
-      "sdtrack sdval"
-      "mdtrack mdval"
-      "ratio ratio";
-    row-gap: 8px;
-    padding: 16px 0;
-  }
-
-  .chart-label {
-    grid-area: label;
-    font-weight: 600;
-    font-size: 1rem;
-  }
-
-  .chart-row > :nth-child(2) {
-    grid-area: sdtrack;
-  }
-
-  .chart-row > :nth-child(3) {
-    grid-area: sdval;
-  }
-
-  .chart-row > :nth-child(4) {
-    grid-area: mdtrack;
-  }
-
-  .chart-row > :nth-child(5) {
-    grid-area: mdval;
-  }
-
-  .chart-row > :nth-child(6) {
-    grid-area: ratio;
-    text-align: left;
-    font-size: 0.9375rem;
-  }
-
-  .chart-value::before {
-    content: attr(data-label) " ";
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-  }
-}
-
-.chart-label {
+.metric-value {
+  font-family: 'Newsreader', serif;
+  font-size: 1.125rem;
   font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .chart-track {
   background-color: var(--paper-deep);
-  height: 14px;
+  height: 10px;
   width: 100%;
   overflow: hidden;
 }
@@ -453,15 +407,10 @@ section {
   background-color: var(--ink-soft);
 }
 
-.chart-row:hover .bar-sd {
+.comparison-card:hover .bar-sd {
   background-color: var(--accent);
 }
 
-.chart-value {
-  font-family: 'Newsreader', serif;
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
-}
 
 /* Temuan utama */
 .findings-grid {

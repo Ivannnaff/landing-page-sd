@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.4.2] - 2026-03-08
+### Diubah
+- Mengembalikan file bawaan ekspor QGIS (`peta/index.html` dan `peta/resources/qgis2web.js`) ke kondisi bersih tanpa modifikasi tombol atau emoji.
+- Menambahkan *click-to-interact overlay* bersih pada `.map-frame` di `index.html` (parent): secara default, iframe peta tidak menangkap scroll/zoom mouse wheel sehingga halaman utama dapat digulir dengan lancar. Pengguna dapat mengeklik lapisan overlay teks sederhana untuk mengaktifkan interaksi peta.
+
 ## [0.4.1] - 2026-03-08
 ### Diubah
 - Menonaktifkan interaksi *mouse wheel zoom* pada peta QGIS (`mouseWheelZoom: false`) agar pengguna dapat melakukan *scrolling* halaman dengan lancar tanpa terperangkap di dalam iframe peta.

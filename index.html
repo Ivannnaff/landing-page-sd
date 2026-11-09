@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebaran Sekolah Dasar di Jepara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f3efe6;
+            --paper-deep: #e9e3d4;
+            --ink: #1c1a16;
+            --ink-soft: #5b564b;
+            --rule: #cfc7b5;
+            --accent: #9a3f22;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'IBM Plex Sans', system-ui, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-feature-settings: "tnum" on, "lnum" on;
+        }
+
+        /* Container utama */
+        .wrap {
+            width: min(1120px, 92vw);
+            margin: 0 auto;
+        }
+
+        /* Top Bar */
+        .topbar {
+            border-bottom: 1px solid var(--rule);
+            background-color: var(--paper);
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .brand {
+            font-family: 'Newsreader', serif;
+            font-weight: 500;
+            font-size: 1.125rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            color: var(--ink-soft);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero / Bagian Ringkasan */
+        .hero {
+            padding: clamp(56px, 8vw, 104px) 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 48px;
+            align-items: end;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+        }
+
+        .eyebrow {
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Newsreader', serif;
+            font-weight: 500;
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .lede {
+            font-size: 1.125rem;
+            color: var(--ink-soft);
+            max-width: 56ch;
+        }
+
+        .stats-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-item {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--rule);
+            padding: 14px 0;
+        }
+
+        .stat-label {
+            font-size: 0.8125rem;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-family: 'Newsreader', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .draft-notice {
+            margin-top: 16px;
+            font-size: 0.875rem;
+            color: var(--accent);
+            border-left: 2px solid var(--accent);
+            padding-left: 12px;
+        }
+
+        /* Bagian Umum */
+        section {
+            padding: clamp(56px, 8vw, 104px) 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .sec-header {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .sec-header {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                margin-bottom: 32px;
+            }
+        }
+
+        .sec-num {
+            font-family: 'Newsreader', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .sec-title h2 {
+            font-family: 'Newsreader', serif;
+            font-weight: 500;
+            font-size: clamp(28px, 3.6vw, 40px);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .sec-desc {
+            color: var(--ink-soft);
+            font-size: 1rem;
+            max-width: 60ch;
+        }
+
+        /* 01 Bar Chart */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 56px;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--rule);
+        }
+
+        @media (max-width: 560px) {
+            .chart-row {
+                grid-template-columns: 120px 1fr 48px;
+                gap: 10px;
+                font-size: 0.9375rem;
+            }
+        }
+
+        .chart-label {
+            font-weight: 500;
+        }
+
+        .chart-track {
+            background-color: var(--paper-deep);
+            height: 14px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            background-color: var(--ink);
+            height: 100%;
+            width: 0%;
+            transition: background-color 0.2s ease;
+        }
+
+        .chart-row:hover .chart-bar {
+            background-color: var(--accent);
+        }
+
+        .chart-value {
+            font-family: 'Newsreader', serif;
+            font-size: 1.125rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 02 Temuan Utama */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        @media (max-width: 860px) {
+            .findings-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        .finding-card {
+            padding-right: 24px;
+            border-right: 1px solid var(--rule);
+        }
+
+        @media (max-width: 860px) {
+            .finding-card {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--rule);
+                padding-bottom: 24px;
+            }
+            .finding-card:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+        }
+
+        .finding-card:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .finding-eyebrow {
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            margin-bottom: 12px;
+        }
+
+        .finding-main {
+            font-family: 'Newsreader', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .finding-text {
+            color: var(--ink-soft);
+            font-size: 0.9375rem;
+        }
+
+        /* 03 Peta Lebar Penuh */
+        .map-section {
+            padding: clamp(56px, 8vw, 104px) 0 0 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .map-frame {
+            width: 100%;
+            height: clamp(480px, 82vh, 900px);
+            background-color: var(--paper-deep);
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            margin-top: 36px;
+            position: relative;
+        }
+
+        @media (max-width: 560px) {
+            .map-frame {
+                height: 70vh;
+                min-height: 420px;
+            }
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .map-fallback {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 0.9375rem;
+            padding: 20px;
+        }
+
+        .map-caption {
+            padding: 16px 0 clamp(56px, 8vw, 104px) 0;
+            font-size: 0.875rem;
+            color: var(--ink-soft);
+        }
+
+        /* 04 Catatan dan Sumber */
+        .notes-content {
+            max-width: 70ch;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            color: var(--ink-soft);
+            font-size: 0.9375rem;
+        }
+
+        .notes-content p {
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--rule);
+            padding: 32px 0;
+            font-size: 0.8125rem;
+            color: var(--ink-soft);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 560px) {
+            .footer-inner {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a href="#" class="brand">Sebaran SD Jepara</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#ringkasan">Ringkasan</a></li>
+                    <li><a href="#sebaran">Sebaran</a></li>
+                    <li><a href="#peta">Peta</a></li>
+                    <li><a href="#catatan">Catatan Data</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero / Ringkasan -->
+        <section id="ringkasan" class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="eyebrow">Pemetaan Pendidikan Kabupaten Jepara</div>
+                    <h1>Sebaran Sekolah Dasar per Kecamatan</h1>
+                    <p class="lede">Gambaran ringkas jumlah dan sebaran satuan pendidikan sekolah dasar di seluruh wilayah administratif Kabupaten Jepara sebagai acuan informasi publik.</p>
+                    <div class="draft-notice">Status: Data Contoh (Draf) – Menunggu verifikasi angka resmi dari Dinas Pendidikan / Dapodik.</div>
+                </div>
+                <div class="stats-stack">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Sekolah Dasar</div>
+                        <div class="stat-value" id="stat-total">–</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Jumlah Kecamatan</div>
+                        <div class="stat-value" id="stat-kecamatan">–</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Rata-rata per Kecamatan</div>
+                        <div class="stat-value" id="stat-avg">–</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 Sebaran -->
+        <section id="sebaran">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">01</div>
+                    <div class="sec-title">
+                        <h2>Perbandingan per Kecamatan</h2>
+                        <p class="sec-desc">Jumlah satuan pendidikan sekolah dasar diurutkan dari jumlah terbanyak ke tersedikit di 16 kecamatan Kabupaten Jepara.</p>
+                    </div>
+                </div>
+                <div class="chart-container" id="chart-container" role="region" aria-label="Grafik batang jumlah SD per kecamatan">
+                    <!-- Dirender otomatis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Temuan Utama -->
+        <section>
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">02</div>
+                    <div class="sec-title">
+                        <h2>Temuan Utama</h2>
+                        <p class="sec-desc">Ringkasan hasil perhitungan otomatis berdasarkan data sebaran sekolah dasar per kecamatan.</p>
+                    </div>
+                </div>
+                <div class="findings-grid">
+                    <div class="finding-card">
+                        <div class="finding-eyebrow">Jumlah Terbanyak</div>
+                        <div class="finding-main" id="finding-max-name">–</div>
+                        <div class="finding-text" id="finding-max-desc">Memiliki jumlah sekolah dasar tertinggi di Kabupaten Jepara.</div>
+                    </div>
+                    <div class="finding-card">
+                        <div class="finding-eyebrow">Jumlah Tersedikit</div>
+                        <div class="finding-main" id="finding-min-name">–</div>
+                        <div class="finding-text" id="finding-min-desc">Memiliki jumlah sekolah dasar terendah di Kabupaten Jepara.</div>
+                    </div>
+                    <div class="finding-card">
+                        <div class="finding-eyebrow">Di Bawah Rata-Rata</div>
+                        <div class="finding-main" id="finding-below-count">–</div>
+                        <div class="finding-text">Kecamatan memiliki jumlah sekolah dasar di bawah angka rata-rata kabupaten.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 Peta Sebaran -->
+        <section id="peta" class="map-section">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">03</div>
+                    <div class="sec-title">
+                        <h2>Peta Sebaran Spasial</h2>
+                        <p class="sec-desc">Peta interaktif wilayah administratif dan sebaran titik sekolah dasar di Kabupaten Jepara.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-frame">
+                <iframe src="peta/index.html" title="Peta Sebaran Sekolah Dasar Kabupaten Jepara" loading="lazy"></iframe>
+                <div class="map-fallback" id="map-fallback" style="display: none;">
+                    Peta belum tersedia. Silakan unggah hasil ekspor QGIS ke folder peta/
+                </div>
+            </div>
+            <div class="wrap map-caption">
+                Sumber peta: Hasil olahan data QGIS dari batas wilayah administratif resmi Kabupaten Jepara.
+            </div>
+        </section>
+
+        <!-- 04 Catatan Data -->
+        <section id="catatan">
+            <div class="wrap">
+                <div class="sec-header">
+                    <div class="sec-num">04</div>
+                    <div class="sec-title">
+                        <h2>Catatan dan Sumber Data</h2>
+                        <p class="sec-desc">Transparansi dan landasan informasi yang digunakan dalam halaman pemetaan ini.</p>
+                    </div>
+                </div>
+                <div class="notes-content">
+                    <p><strong>Sumber Data:</strong> Data jumlah satuan pendidikan dasar mengacu pada publikasi resmi Dapodik (Data Pokok Pendidikan) Kemendikbudristek dan BPS Kabupaten Jepara. Definisi sekolah yang dihitung mencakup seluruh satuan pendidikan Sekolah Dasar (SD) negeri dan swasta yang tercatat di wilayah administratif Kabupaten Jepara.</p>
+                    <p><strong>Status Data:</strong> Halaman ini saat ini menggunakan <strong>data contoh (draf)</strong> untuk keperluan pengujian struktur dan tampilan. Angka resmi akan diperbarui setelah proses validasi dataset final selesai. Setiap pembaruan data akan dicatat secara berkala sesuai ketentuan tata kelola proyek.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap footer-inner">
+            <div>Sebaran Sekolah Dasar di Kabupaten Jepara</div>
+            <div>Dikelola secara mandiri untuk keterbukaan informasi publik</div>
+        </div>
+    </footer>
+
+    <script>
+        // Array DATA resmi 16 kecamatan Kabupaten Jepara (Data Contoh / Draf)
+        const DATA = [
+            { kecamatan: "Bangsri", sd: 62 },
+            { kecamatan: "Batealit", sd: 41 },
+            { kecamatan: "Donorojo", sd: 35 },
+            { kecamatan: "Jepara", sd: 27 },
+            { kecamatan: "Kalinyamatan", sd: 31 },
+            { kecamatan: "Karimunjawa", sd: 9 },
+            { kecamatan: "Keling", sd: 45 },
+            { kecamatan: "Kembang", sd: 38 },
+            { kecamatan: "Kedung", sd: 43 },
+            { kecamatan: "Mayong", sd: 48 },
+            { kecamatan: "Mlonggo", sd: 40 },
+            { kecamatan: "Nalumsari", sd: 36 },
+            { kecamatan: "Pakis Aji", sd: 24 },
+            { kecamatan: "Pecangaan", sd: 42 },
+            { kecamatan: "Tahunan", sd: 39 },
+            { kecamatan: "Welahan", sd: 37 }
+        ];
+
+        // Urutkan data dari terbanyak ke tersedikit
+        const sortedData = [...DATA].sort((a, b) => b.sd - a.sd);
+
+        // Fungsi perhitungan otomatis
+        function initDashboard() {
+            if (!DATA || DATA.length === 0) {
+                document.getElementById('stat-total').textContent = '–';
+                document.getElementById('stat-kecamatan').textContent = '–';
+                document.getElementById('stat-avg').textContent = '–';
+                return;
+            }
+
+            const totalSD = DATA.reduce((sum, item) => sum + item.sd, 0);
+            const countKec = DATA.length;
+            const avgSD = (totalSD / countKec).toFixed(1).replace('.', ',');
+
+            // Set Statistik Hero
+            document.getElementById('stat-total').textContent = totalSD.toLocaleString('id-ID');
+            document.getElementById('stat-kecamatan').textContent = countKec;
+            document.getElementById('stat-avg').textContent = avgSD;
+
+            // Set Temuan Utama
+            const maxItem = sortedData[0];
+            const minItem = sortedData[sortedData.length - 1];
+            const avgNum = totalSD / countKec;
+            const belowAvgCount = DATA.filter(item => item.sd < avgNum).length;
+
+            document.getElementById('finding-max-name').textContent = maxItem.kecamatan;
+            document.getElementById('finding-max-desc').textContent = `${maxItem.kecamatan} memiliki ${maxItem.sd} sekolah dasar, jumlah tertinggi di antara 16 kecamatan.`;
+
+            document.getElementById('finding-min-name').textContent = minItem.kecamatan;
+            document.getElementById('finding-min-desc').textContent = `${minItem.kecamatan} memiliki ${minItem.sd} sekolah dasar, jumlah terendah di antara 16 kecamatan.`;
+
+            document.getElementById('finding-below-count').textContent = belowAvgCount;
+
+            // Render Bar Chart
+            const chartContainer = document.getElementById('chart-container');
+            chartContainer.innerHTML = '';
+
+            const maxSd = maxItem.sd;
+
+            sortedData.forEach(item => {
+                const percentage = Math.round((item.sd / maxSd) * 100);
+
+                const row = document.createElement('div');
+                row.className = 'chart-row';
+                row.innerHTML = `
+                    <div class="chart-label">${item.kecamatan}</div>
+                    <div class="chart-track" role="img" aria-label="${item.kecamatan}: ${item.sd} sekolah dasar">
+                        <div class="chart-bar" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="chart-value">${item.sd}</div>
+                `;
+                chartContainer.appendChild(row);
+            });
+        }
+
+        // Jalankan saat DOM siap
+        document.addEventListener('DOMContentLoaded', initDashboard);
+
+        // Deteksi gagal muat iframe peta
+        const iframe = document.querySelector('.map-frame iframe');
+        const fallback = document.getElementById('map-fallback');
+        iframe.addEventListener('error', () => {
+            iframe.style.display = 'none';
+            fallback.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.3.1] - 2026-03-08
+### Diubah
+- Memperbarui `DATA` di `index.html` dengan angka resmi BPS 2025/2026 (SD Negeri dan Swasta) sesuai tabel `VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMzMzIw`: total 571 sekolah di 16 kecamatan (Mayong dan Welahan tertinggi 45, Karimunjawa terendah 14).
+- Menyesuaikan penomoran seksi secara berurutan: Peta (01), Perbandingan per Kecamatan (02), Temuan Utama (03), Catatan & Sumber Data (04).
+- Menambahkan tautan navigasi ke seksi Temuan.
+
 ## [0.3.0] - 2026-03-08
 ### Diubah
 - Mengadopsi **Anthropic Theme** (nuansa warm cream `#faf9f5`, deep terracotta `#b34720`, espresso ink `#1e1b18`, border halus `#e5e0d8`, kartu bersih dengan bayangan lembut).

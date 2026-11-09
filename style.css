@@ -1,10 +1,10 @@
 :root {
   --paper: #faf9f5;
-  --paper-deep: #f2eee9;
-  --ink: #1e1b18;
+  --paper-deep: #f0eee6;
+  --ink: #141413;
   --ink-soft: #68635d;
   --rule: #e5e0d8;
-  --accent: #b34720; /* Anthropic Terracotta */
+  --accent: #9c3f22; /* Kontras 6.33:1 terhadap --paper, memenuhi WCAG AA */
   --card-bg: #ffffff;
 }
 
@@ -53,12 +53,11 @@ iframe:focus-visible {
 /* Top bar (Anthropic style header) */
 .topbar {
   border-bottom: 1px solid var(--rule);
-  background-color: var(--paper);
+  background-color: rgba(250, 249, 245, 0.95);
   position: sticky;
   top: 0;
   z-index: 100;
   backdrop-filter: blur(8px);
-  background-color: rgba(250, 249, 245, 0.9);
 }
 
 .topbar-inner {
@@ -126,7 +125,7 @@ iframe:focus-visible {
 
 /* Hero / ringkasan */
 .hero {
-  padding: clamp(56px, 8vw, 96px) 0 48px 0;
+  padding: clamp(48px, 7vw, 80px) 0 40px 0;
 }
 
 .hero-grid {
@@ -217,7 +216,7 @@ h1 {
   color: var(--accent);
   border-left: 2px solid var(--accent);
   padding-left: 12px;
-  background-color: rgba(179, 71, 32, 0.04);
+  background-color: rgba(156, 63, 34, 0.04);
   padding-top: 6px;
   padding-bottom: 6px;
 }
@@ -264,9 +263,9 @@ section {
   max-width: 60ch;
 }
 
-/* 01 Peta lebar penuh (Dipindah ke atas di bawah hero) */
+/* Peta lebar penuh (Ditempatkan di atas tepat di bawah hero) */
 .map-section {
-  padding: 48px 0 64px 0;
+  padding: 40px 0 64px 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -315,7 +314,7 @@ section {
   color: var(--ink-soft);
 }
 
-/* 02 Grafik batang (Sub-bab 01) */
+/* 01 Grafik batang (Sebaran per Kecamatan) */
 .chart-container {
   display: flex;
   flex-direction: column;
@@ -385,7 +384,7 @@ section {
   font-size: 0.9375rem;
 }
 
-/* 03 Temuan utama */
+/* 02 Temuan utama */
 .findings-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -432,7 +431,7 @@ section {
   font-size: 0.9375rem;
 }
 
-/* 04 Catatan dan sumber */
+/* 03 Catatan dan sumber */
 .notes-content {
   max-width: 70ch;
   display: flex;

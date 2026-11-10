@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam file ini.
 
+## [0.5.2] - 2026-03-08
+### Ditambahkan
+- Menambahkan blok **Kesimpulan Analisis Spasial & Rekomendasi Kebijakan** pada seksi `#temuan` di `src/App.jsx`, dirangkum dari materi presentasi final *Analisis Spasial Distribusi SD dan Rasio Peserta Didik per Kecamatan di Kabupaten Jepara 2025/2026*.
+- Memperbarui judul seksi menjadi "Temuan Utama & Kesimpulan Spasial" dan menambahkan pembanding rata-rata kabupaten (138,8) pada kartu rasio tertinggi.
+- Menambahkan kelas `.conclusion-block`, `.conclusion-list`, dan `.conclusion-source` pada `src/index.css` dengan gaya editorial (tanpa gradasi, tanpa `box-shadow`, tanpa `border-radius`).
+
 ## [0.5.1] - 2026-03-08
 ### Diubah
 - Mengubah tampilan diagram/grafik perbandingan per kecamatan di `src/App.jsx` dan `src/index.css` dari tabel baris padat menjadi **kartu wilayah (editorial card layout)**. Setiap kecamatan kini memiliki kartu mandiri dengan bar visual terpisah untuk Jumlah SD dan Jumlah Murid, sehingga jauh lebih mudah dibaca, bersih, dan informatif.

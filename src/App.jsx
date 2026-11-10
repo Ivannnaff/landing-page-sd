@@ -166,11 +166,11 @@ export default function App() {
                         <div className="sec-header">
                             <div className="sec-num">03</div>
                             <div className="sec-title">
-                                <h2>Temuan Utama</h2>
-                                <p className="sec-desc">Ringkasan hasil perhitungan otomatis berdasarkan data resmi BPS sebaran sekolah dan murid per kecamatan.</p>
+                                <h2>Temuan Utama & Kesimpulan Spasial</h2>
+                                <p className="sec-desc">Analisis mendalam berdasarkan perbandingan data resmi BPS Kabupaten Jepara 2025/2026 dan pendekatan SIG.</p>
                             </div>
                         </div>
-                        <div className="findings-grid">
+                        <div className="findings-grid findings-grid-spaced">
                             <div className="finding-card">
                                 <div>
                                     <div className="finding-eyebrow">SD Terbanyak</div>
@@ -189,9 +189,31 @@ export default function App() {
                                 <div>
                                     <div className="finding-eyebrow">Rasio Tertinggi</div>
                                     <div className="finding-main">{maxRatioItem.kecamatan}</div>
-                                    <div className="finding-text">Rasio murid per SD di {maxRatioItem.kecamatan} adalah {maxRatioItem.ratio.toFixed(1).replace('.', ',')}, tertinggi di antara seluruh kecamatan.</div>
+                                    <div className="finding-text">Rasio murid per SD di {maxRatioItem.kecamatan} adalah {maxRatioItem.ratio.toFixed(1).replace('.', ',')}, jauh di atas rata-rata kabupaten (138,8).</div>
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Tambahan Kesimpulan Komprehensif dari PPT Final */}
+                        <div className="conclusion-block">
+                            <h3>Kesimpulan Analisis Spasial &amp; Rekomendasi Kebijakan</h3>
+                            <p>
+                                <strong>1. Ketimpangan Struktural (Perkotaan vs Perdesaan):</strong> Distribusi SD di Kabupaten Jepara menunjukkan ketimpangan struktural. Wilayah perkotaan seperti <strong>Kecamatan Jepara</strong> menanggung beban rasio tertinggi (&gt;200 murid/SD), mengindikasikan potensi kekurangan unit sekolah akibat urbanisasi. Sebaliknya, wilayah selatan dan kepulauan memiliki kapasitas yang sangat longgar (&lt;100 murid/SD di Donorojo dan Karimunjawa).
+                            </p>
+                            <p>
+                                <strong>2. Stabilitas Tren (2024–2025):</strong> Berdasarkan perbandingan data BPS setahun terakhir, seluruh 16 kecamatan berada dalam kategori <strong>Stabil</strong> (selisih rasio berkisar antara -2,9 hingga +2,7), menandakan struktur persebaran yang konsisten namun memerlukan intervensi terarah.
+                            </p>
+                            <p className="conclusion-lead">
+                                <strong>3. Rekomendasi Tindak Lanjut:</strong>
+                            </p>
+                            <ul className="conclusion-list">
+                                <li><strong>Kecamatan Jepara (Perkotaan):</strong> Prioritas penambahan unit SD baru atau penambahan ruang kelas di sekolah eksisting guna menekan kepadatan rombongan belajar.</li>
+                                <li><strong>Keling, Donorojo, Kembang (Perdesaan/Pegunungan):</strong> Fokus pada optimalisasi kapasitas sekolah eksisting dan efisiensi anggaran pendidikan.</li>
+                                <li><strong>Karimunjawa (Kepulauan):</strong> Perhatian khusus pada peningkatan kualitas fasilitas, guru, dan teknologi pendidikan mengingat tantangan isolasi geografis.</li>
+                            </ul>
+                            <p className="conclusion-source">
+                                Sumber kesimpulan: Analisis Spasial Distribusi SD dan Rasio Peserta Didik per Kecamatan di Kabupaten Jepara 2025/2026 (SIG), dengan data BPS Kabupaten Jepara.
+                            </p>
                         </div>
                     </div>
                 </section>

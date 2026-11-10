@@ -496,6 +496,56 @@ section {
   text-decoration: underline;
 }
 
+/* Kesimpulan komprehensif */
+.findings-grid-spaced {
+  margin-bottom: 48px;
+}
+
+.conclusion-block {
+  max-width: 80ch;
+  background-color: var(--paper-deep);
+  border-left: 2px solid var(--accent);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.conclusion-block h3 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.conclusion-block p {
+  line-height: 1.7;
+}
+
+.conclusion-list {
+  list-style-type: disc;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+
+.conclusion-list li strong {
+  color: var(--ink);
+}
+
+.conclusion-source {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  border-top: 1px dashed var(--rule);
+  padding-top: 12px;
+}
+
 /* Footer */
 footer {
   border-top: 1px solid var(--rule);
